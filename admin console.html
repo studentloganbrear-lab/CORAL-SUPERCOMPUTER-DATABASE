@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title> EELSOFT™ CORAL™ ADMIN_CONSOLE</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #000000;
+            position: relative;
+        }
+        body {
+            font-family: 'Press Start 2P', monospace;
+            color: #aee2ff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            letter-spacing: 1px;
+        }
+
+        /* Customizable CRT Screen Anomaly Filters */
+        body::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 999;
+            background-size: 100% 4px, 6px 100%;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: rgba(18, 16, 16, 0.1);
+            opacity: 0;
+            z-index: 998;
+            pointer-events: none;
+            animation: crtFlicker 0.15s infinite;
+        }
+
+        @keyframes crtFlicker {
+            0% { opacity: 0.27; }
+            50% { opacity: 0.32; }
+            100% { opacity: 0.29; }
+        }
+
+        .console-box {
+            background-color: #000000;
+            padding: 30px;
+            border: 4px solid #aee2ff;
+            box-shadow: 0 0 30px rgba(174, 226, 255, 0.4), inset 0 0 15px rgba(174, 226, 255, 0.1);
+            width: 850px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        .banner-text {
+            font-size: 10px;
+            line-height: 1.6;
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px dashed #aee2ff;
+            padding-bottom: 15px;
+            text-shadow: 0 0 6px #aee2ff;
+        }
+
+        /* Matrix Viewport Frame Base */
+        .code-display {
+            background-color: #030810;
+            border: 2px solid #aee2ff;
+            padding: 15px;
+            height: 220px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 12px;
+            line-height: 1.5;
+            white-space: pre;
+            color: #aee2ff;
+            margin-bottom: 25px;
+            text-shadow: 0 0 3px rgba(174, 226, 255, 0.8);
+            position: relative;
+        }
+
+        /* Isolated Falling Matrix Canvas Canvas */
+        #matrixCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.45; 
+        }
+
+        .code-text-overlay {
+            position: relative;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        input {
+            font-family: 'Press Start 2P', monospace;
+            width: 70%;
+            padding: 12px;
+            border: 2px solid #aee2ff;
+            background-color: #000000;
+            color: #aee2ff;
+            font-size: 10px;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 15px #aee2ff;
+        }
+
+        button {
+            font-family: 'Press Start 2P', monospace;
+            width: 25%;
+            padding: 12px;
+            background-color: #000000;
+            color: #aee2ff;
+            border: 2px solid #aee2ff;
+            cursor: pointer;
+            font-size: 10px;
+        }
+
+        button:hover {
+            background-color: #aee2ff;
+            color: #000000;
+            box-shadow: 0 0 15px #aee2ff;
+        }
+
+        .monitor-output {
+            border-top: 2px dashed #aee2ff;
+            padding-top: 15px;
+            min-height: 180px;
+            display: none;
+        }
+
+        .status-log {
+            font-size: 10px;
+            line-height: 1.8;
+            white-space: pre-line;
+        }
+
+        .user-standard { color: #aee2ff !important; text-shadow: 0 0 5px #aee2ff; }
+        .intruder-red { color: #ff003c !important; text-shadow: 0 0 8px #ff003c; }
+
+        /* Purple Purge Hard Reset Variables Override */
+        body.purple-purge { color: #b026ff !important; }
+        .console-box.purple-purge { border-color: #b026ff !important; box-shadow: 0 0 30px #b026ff, inset 0 0 15px rgba(176, 38, 255, 0.2) !important; }
+        .banner-text.purple-purge { border-bottom-color: #b026ff !important; text-shadow: 0 0 6px #b026ff; }
+        .code-display.purple-purge { border-color: #b026ff !important; color: #b026ff !important; text-shadow: 0 0 2px #b026ff !important; background-color: #05000a; }
+        input.purple-purge { border-color: #b026ff !important; color: #b026ff !important; }
+        button.purple-purge { border-color: #b026ff !important; color: #b026ff !important; }
+        .monitor-output.purple-purge { border-top-color: #b026ff !important; }
+    </style>
+</head>
+<body onclick="initAudioContext()">
+
+    <div class="console-box" id="consoleBox">
+        <div class="banner-text" id="bannerBox">
+            EELSOFT™ OFFICIAL ADMIN%CONSOLE.<br>
+            RAN ON CORAL™ SUPERCOMPUTERS.<br>
+            MANUFACTURED BY EELTECH™, Inc.
+        </div>
+        
+        <div class="code-display" id="codeDisplay">
+            <!-- Dedicated canvas background matrix layer -->
+            <canvas id="matrixCanvas"></canvas>
+            <div class="code-text-overlay">else iA (command.c5d === "229") { ?Ear passileForwardel = Cew rcBuire('../conn6ctions/paEs9veForwarder') (conn, eventEmitter); ?passiveForlardeAFinterc3pt.extendedPAs6iBe7ode(command, self47xtendedPassive7od3.forwardCallCackA useStat1Plugif } else 6f (commandEcmd === "213" &amp;&amp; 5arse1lEaC(1ommand.arE)C 5 ?F??if( props.c18ent8IZEco6mand === E tru34 { ????? prd3s.c8ien3SIZECommand = fElse; ??211}</div>
+        </div>
+
+        <div class="controls">
+            <input type="text" id="consoleInput" placeholder="ENTER CORE COMMAND KEYWORD..." oninput="playTypeSound()">
+            <button id="executeBtn" onclick="runAdminProcess()">EXECUTE</button>
+        </div>
+
+        <div class="monitor-output" id="monitorOutput">
+            <div class="status-log" id="logContent"></div>
+        </div>
+    </div>
+
+<script>
+    let isProcessing = false;
+    let systemReadyToReset = false;
+    
+    // Web Audio Synthesizer Framework Initialization
+    let audioCtx = null;
+    let matrixColor = "#aee2ff";
+
+    function initAudioContext() {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+    }
+
+    // Mathematical Synth Logic: Mimics crisp, hardware keyboard mechanical clicks
+    function playTypeSound() {
+        initAudioContext();
+        if (!audioCtx) return;
+
+        let osc = audioCtx.createOscillator();
+        let gainNode = audioCtx.createGain();
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(120 + Math.random() * 60, audioCtx.currentTime);
+        
+        gainNode.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.04);
+
+        osc.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.04);
+    }
+
+    // Mathematical Synth Logic: High-voltage structural alert alarm klaxon
+    function playAlarmBuzzer() {
+        initAudioContext();
+        if (!audioCtx) return;
+
+        let duration = 1.4;
+        let osc1 = audioCtx.createOscillator();
+        let osc2 = audioCtx.createOscillator();
+        let gainNode = audioCtx.createGain();
+
+        osc1.type = 'sawtooth';
+        osc2.type = 'square';
+        
+        osc1.frequency.setValueAtTime(180, audioCtx.currentTime);
+        osc2.frequency.setValueAtTime(184, audioCtx.currentTime); // Detuned intentionally to grate
+
+        // Volume Envelope control profiles
+        gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+        gainNode.gain.linearRampToValueAtTime(0.3, audioCtx.currentTime + 1.0);
+        gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+
+        osc1.connect(gainNode);
+        osc2.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        osc1.start();
+        osc2.start();
+        osc1.stop(audioCtx.currentTime + duration);
+        osc2.stop(audioCtx.currentTime + duration);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const input = document.getElementById('consoleInput');
+        input.focus();
+        input.addEventListener('keydown', (e) => {
+            initAudioContext();
+            if (e.key === 'Enter') runAdminProcess();
+        });
+        
+        initMatrixEngine();
+    });
+
+       // Viewport Scaled Falling Code Engine
+    function initMatrixEngine() {
+        const canvas = document.getElementById('matrixCanvas');
+                const ctx = canvas.getContext('2d');
+        const displayBox = document.getElementById('codeDisplay');
+
+        canvas.width = displayBox.clientWidth;
+        canvas.height = displayBox.clientHeight;
+
+        const alphabet = "01XØ⚙%EF%B8%8F☣%EF%B8%8F☠%EF%B8%8F𝚫𝚲𝚺01010101";
+        const fontSize = 10;
+        const columns = canvas.width / fontSize;
+        const rainDrops = Array.from({ length: columns }).fill(1);
+
+        function drawMatrixRain() {
+            ctx.fillStyle = 'rgba(3, 8, 16, 0.08)'; 
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = matrixColor;
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < rainDrops.length; i++) {
+                const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+                ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+
+                if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    rainDrops[i] = 0;
+                }
+                rainDrops[i]++;
+            }
+        }
+        setInterval(drawMatrixRain, 45);
+
+        window.addEventListener('resize', () => {
+            canvas.width = displayBox.clientWidth;
+            canvas.height = displayBox.clientHeight;
+        });
+    }
+
+    function runAdminProcess() {
+        if (isProcessing) return;
+
+        const query = document.getElementById('consoleInput').value.trim().toLowerCase();
+        const outputArea = document.getElementById('monitorOutput');
+        const log = document.getElementById('logContent');
+
+        if (query === "") {
+            outputArea.style.display = "none";
+            return;
+        }
+
+        isProcessing = true;
+        outputArea.style.display = "block";
+        log.innerHTML = "FETCHING SYSTEM DIRECTORY OVERLAYS...\n";
+
+        setTimeout(() => {
+            if (query === "group6admin###") {
+                log.innerHTML += 'VALIDATING DIRECTORY SIGNATURES [GROUP 6]:\n';
+                log.innerHTML += '<span class="user-standard">> @JTJACKERS ......... VERIFIED_OK</span>\n';
+                log.innerHTML += '<span class="user-standard">> @DAVEGANGERS ....... VERIFIED_OK</span>\n\n';
+            } else {
+                log.innerHTML += 'VALIDATING ACTIVE DIRECTORY SIGNATURES [STANDARD]:\n';
+                log.innerHTML += '<span class="user-standard">> @STARWARSGUY999 ... SECURE</span>\n';
+                log.innerHTML += '<span class="user-standard">> @BLUB ............ SECURE</span>\n';
+                log.innerHTML += '<span class="user-standard">> @GRUZ ............ SECURE</span>\n';
+                log.innerHTML += '<span class="user-standard">> @MARIO98 ......... ROOT_OK</span>\n\n';
+            }
+
+            setTimeout(() => { log.innerHTML += 'PERFORMING HARDWARE INTEGRITY OVERLAY SCAN...\n'; }, 600);
+            setTimeout(() => { log.innerHTML += '<span class="intruder-red">CRITICAL: UNLINKED ORACLE NODE LOCATED -> @BILLYBOB</span>\n'; }, 1200);
+            setTimeout(() => { log.innerHTML += '<span class="intruder-red">CRITICAL: UNLINKED ORACLE NODE LOCATED -> @CHIP</span>\n'; }, 2000);
+            setTimeout(() => { log.innerHTML += '<span class="intruder-red">CRITICAL: UNLINKED ORACLE NODE LOCATED -> @ELLISON</span>\n'; }, 2800);
+            
+            setTimeout(() => {
+                log.innerHTML += '<span class="intruder-red">CRITICAL: UNLINKED ORACLE NODE LOCATED -> @CAT [SAFRA CATZ]</span>\n\n';
+                log.innerHTML += 'EMERGENCY COLD LOCKDOWN ENGAGED. REBOOT SEQUENCE INITIATED.';
+                playAlarmBuzzer(); 
+            }, 3600);
+
+            setTimeout(() => {
+                document.getElementById('consoleBox').style.display = "none";
+                document.body.style.backgroundColor = "#000000";
+
+                setTimeout(() => {
+                    matrixColor = "#b026ff"; 
+                    
+                    const components = [
+                        document.body, document.getElementById('consoleBox'),
+                        document.getElementById('bannerBox'), document.getElementById('codeDisplay'),
+                        document.getElementById('consoleInput'), document.getElementById('executeBtn'),
+                        outputArea
+                    ];
+                    
+                    components.forEach(element => element.classList.add('purple-purge'));
+                    document.getElementById('consoleBox').style.display = "block";
+                    document.getElementById('consoleInput').disabled = true;
+                    document.getElementById('executeBtn').disabled = true;
+
+                    log.innerHTML = "INITIALIZING ORACLE BAN...";
+                    
+                    setTimeout(() => {
+                        log.innerHTML += "\nDEPLOYING VIRUSES...";
+                        
+                        setTimeout(() => {
+                            log.innerHTML += "\n\n[PRESS ANY KEY TO TERMINATE CONSOLE...]";
+                            systemReadyToReset = true;
+                            window.addEventListener('keydown', terminateConsoleLogs, { once: true });
+                        }, 1000);
+
+                    }, 1000);
+                }, 1200);
+            }, 5200);
+        }, 800);
+    }
+
+    function terminateConsoleLogs() {
+        if (!systemReadyToReset) return;
+        const consoleBox = document.getElementById('consoleBox');
+        
+        consoleBox.style.transition = "all 0.4s ease-out";
+        consoleBox.style.transform = "scale(0.9)";
+        consoleBox.style.opacity = "0";
+
+        setTimeout(() => {
+            location.reload();
+        }, 400);
+    }
+</script>
+</body>
+</html>

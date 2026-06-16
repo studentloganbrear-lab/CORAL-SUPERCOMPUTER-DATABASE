@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>EELSOFT™ CORAL™ SERVER_LIST</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #000000;
+            position: relative;
+        }
+        body {
+            font-family: 'Press Start 2P', monospace;
+            color: #39ff14;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+        /* Live Falling Error Matrix Background Layer */
+        #glitchBackground {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            font-family: monospace;
+            font-size: 11px;
+            line-height: 1.3;
+            color: #ff003c; /* Neon red matrix line color */
+            white-space: pre;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+            padding: 10px;
+            box-sizing: border-box;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        #glitchBackground.active {
+            opacity: 0.35; /* Fades behind the terminal window frame */
+        }
+        /* Interactive UI Window Frame */
+        .dictionary-box {
+            display: block;
+            background-color: rgba(0, 0, 0, 0.95);
+            padding: 40px;
+            border: 4px solid #39ff14;
+            box-shadow: 0 0 30px #39ff14, inset 0 0 15px rgba(57, 255, 20, 0.3);
+            text-align: center;
+            width: 580px;
+            box-sizing: border-box;
+            position: relative;
+            z-index: 2;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        /* Intruder Red Class Transformations */
+        body.intruder-alert {
+            color: #ff003c !important;
+        }
+        .dictionary-box.intruder-alert {
+            border-color: #ff003c !important;
+            box-shadow: 0 0 30px #ff003c, inset 0 0 15px rgba(255, 0, 60, 0.3) !important;
+        }
+        h1, h2, .word, .definition {
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+        }
+        h1 {
+            color: #39ff14;
+            margin-bottom: 15px;
+            font-size: 22px;
+            text-shadow: 0 0 8px #39ff14;
+        }
+        h1.intruder-alert {
+            color: #ff003c !important;
+            text-shadow: 0 0 8px #ff003c !important;
+        }
+        h2 {
+            color: #39ff14;
+            margin-top: 0;
+            margin-bottom: 35px;
+            font-size: 11px;
+            opacity: 0.9;
+            letter-spacing: 2px;
+        }
+        h2.intruder-alert {
+            color: #ff003c !important;
+        }
+        input {
+            font-family: 'Press Start 2P', monospace;
+            width: 90%;
+            padding: 16px;
+            border: 2px solid #39ff14;
+            background-color: #000000;
+            color: #39ff14;
+            font-size: 12px;
+            margin-bottom: 25px;
+            text-align: center;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+        }
+        input.intruder-alert {
+            border-color: #ff003c !important;
+            color: #ff003c !important;
+        }
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 15px #39ff14;
+        }
+        input.intruder-alert:focus {
+            box-shadow: 0 0 15px #ff003c !important;
+        }
+        button {
+            font-family: 'Press Start 2P', monospace;
+            padding: 12px 30px;
+            background-color: #000000;
+            color: #39ff14;
+            border: 2px solid #39ff14;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+        button.intruder-alert {
+            color: #ff003c !important;
+            border-color: #ff003c !important;
+        }
+        button:hover {
+            background-color: #39ff14;
+            color: #000000;
+            box-shadow: 0 0 20px #39ff14;
+        }
+        button.intruder-alert:hover {
+            background-color: #ff003c !important;
+            color: #000000 !important;
+            box-shadow: 0 0 20px #ff003c !important;
+        }
+        .result {
+            margin-top: 30px;
+            text-align: left;
+            border-top: 2px dashed #39ff14;
+            padding-top: 20px;
+            display: none;
+        }
+        .result.intruder-alert {
+            border-top-color: #ff003c !important;
+        }
+        .word {
+            font-size: 14px;
+            color: #39ff14;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .word.intruder-alert {
+            color: #ff003c !important;
+        }
+        .definition {
+            font-size: 10px;
+            color: #39ff14;
+            line-height: 1.6;
+            text-transform: uppercase;
+            white-space: pre-line;
+        }
+        .definition.intruder-alert {
+            color: #ff003c !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="glitchBackground"></div>
+
+    <div class="dictionary-box" id="dictBox">
+        <h1 id="mainHeader">MARIO98'S</h1>
+        <h2 id="subHeader">UNOFFICIAL DICTIONARY</h2>
+        <input type="text" id="searchWord" placeholder="INPUT KEYWORD..." onclick="event.stopPropagation();">
+        <br>
+        <button id="runBtn" onclick="lookupWord(); event.stopPropagation();">RUN</button>
+        
+        <div class="result" id="resultBox">
+            <div class="word" id="displayWord"></div>
+            <div class="definition" id="displayDefinition"></div>
+        </div>
+    </div>
+
+<script>
+    let systemLocked = false;
+    let glitchInterval = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const inputElement = document.getElementById('searchWord');
+        if (inputElement) inputElement.focus();
+        if (inputElement) {
+            inputElement.addEventListener('keydown', function(event) {
+                if (event.key === 'Enter') {
+                    event.stopPropagation();
+                    lookupWord();
+                }
+            });
+        }
+    });
+
+    function lookupWord() {
+        if (systemLocked) return;
+
+        const input = document.getElementById('searchWord').value.toLowerCase().trim();
+        const resultBox = document.getElementById('resultBox');
+        const displayWord = document.getElementById('displayWord');
+        const displayDefinition = document.getElementById('displayDefinition');
+
+        const intruders = ["billybob", "@billybob", "chip", "@chip", "ellison", "@ellison", "cat", "@cat"];
+
+        if (intruders.includes(input)) {
+            triggerIntruderSequence(input, resultBox, displayWord, displayDefinition);
+            return;
+        }
+
+        resultBox.style.display = "block";
+
+        if (input === "3520") {
+            displayWord.innerText = "SERVER DATABASE";
+            displayDefinition.innerText = "MEMBERS DETECTED:\n\n- @STARWARSGUY999\n- @BLUB\n- @GRUZ\n- @MARIO98\n- [ERROR: 4 DATA ANOMALIES PURGED]";
+        } else if (input === "starwarsguy999" || input === "@starwarsguy999") {
+            displayWord.innerText = "@STARWARSGUY999";
+            displayDefinition.innerText = "SUPPLIER OF MOST STAR WARS PROPS. ACCESS GRANTED.";
+        } else if (input === "blub" || input === "@blub") {
+            displayWord.innerText = "@BLUB";
+            displayDefinition.innerText = "THE HUMANMELON. ACCESS GRANTED.";
+        } else if (input === "gruz") {
+            displayWord.innerText = "GRUZ";
+            displayDefinition.innerText = "THE ULTIMATE SMB YOUTUBER! ACCESS GRANTED.";
+        } else if (input === "mario98" || input === "mario 98" || input === "@mario98") {
+            displayWord.innerText = "MARIO98";
+            displayDefinition.innerText = "SUPREME CREATOR AND ROOT ADMIN. ACCESS GRANTED.";
+        } else if (input === "") {
+            resultBox.style.display = "none";
+        } else {
+            displayWord.innerText = input.toUpperCase();
+            displayDefinition.innerText = "ACCESS GRANTED. NOT FOUND IN PRIMARY DATABASE ARCHIVE.";
+        }
+    }
+
+    function triggerIntruderSequence(targetWord, resultBox, displayWord, displayDefinition) {
+        systemLocked = true;
+        
+        const targets = [
+            document.body,
+            document.getElementById('dictBox'),
+            document.getElementById('mainHeader'),
+            document.getElementById('subHeader'),
+            document.getElementById('searchWord'),
+            document.getElementById('runBtn'),
+            resultBox,
+            displayWord,
+            displayDefinition
+        ];
+
+        targets.forEach(el => el.classList.add('intruder-alert'));
+        resultBox.style.display = "block";
+        displayWord.innerText = "INTRUDER DETECTED: " + targetWord.toUpperCase();
+        displayDefinition.innerText = "CRITICAL SYSTEM COMPROMISE IMMINENT...";
+
+        setTimeout(() => {
+            document.getElementById('dictBox').style.display = "none";
+            document.body.style.backgroundColor = "#000000";
+
+            setTimeout(() => {
+                document.getElementById('dictBox').style.display = "block";
+                document.getElementById('searchWord').disabled = true;
+                document.getElementById('runBtn').disabled = true;
+                document.getElementById('glitchBackground').classList.add('active');
+                
+                startLiveCodeGlitch();
+                
+                displayWord.innerText = "CRITICAL COLD LOCKDOWN";
+                displayDefinition.innerText = "ORACLE DETECTED. REPORT TO (ADMIN 3520 CONSOLE) TO GET MORE INFO ON THEIR TERMINATION AUTHORIZATION: EELSOFT.\n\nEND OF LINE.\n\n[PRESS ANY KEY TO RESET CONSOLE...]";
+
+                setTimeout(() => {
+                    window.addEventListener('keydown', terminateSystemLogs, { once: true });
+                }, 1000);
+
+            }, 1500);
+        }, 1500); 
+    }
+
+    function startLiveCodeGlitch() {
+        const bg = document.getElementById('glitchBackground');
+                const phrases = [
+            "*** FATAL SYSTEM ERROR ***",
+            "KERNEL PANIC: OxC0000005",
+            "SYSTEM HALTED",
+            "PAGE_FAULT_IN_NONPAGED_AREA",
+            "MEMORY_CORRUPTION_DETECTED",
+            "DATA LOST // ANOMALY DETECTED",
+            "ROOT_DEVICE_UNREACHABLE",
+            "SYSTEM INTEGRITY COMPROMISED",
+            "COMPLETE SYSTEM MASTER FAILURE",
+            "RISK READ FAILURE",
+            "REBOOT REQUIRED: SECTOR NOT FOUND"
+        ];
+
+        function generateHexLine() {
+            let hex = "0x" + Math.floor(Math.random() * 16777215).toString(16).toUpperCase().padStart(8, '0') + " ";
+            if (Math.random() > 0.7) {
+                hex += phrases[Math.floor(Math.random() * phrases.length)];
+            } else {
+                for (let i = 0; i < 6; i++) {
+                    hex += Math.floor(Math.random() * 256).toString(16).toUpperCase().padStart(2, '0') + " ";
+                }
+                hex += " [IROL_NOT_LESS_OR_EQUAL]";
+            }
+            return hex;
+        }
+
+        let lines = [];
+        const totalLines = Math.ceil(window.innerHeight / 15);
+        for (let i = 0; i < totalLines; i++) {
+            lines.push(generateHexLine());
+        }
+        bg.textContent = lines.join("\n");
+
+        glitchInterval = setInterval(() => {
+            lines.shift();
+            lines.push(generateHexLine());
+            bg.textContent = lines.join("\n");
+        }, 80);
+    }
+
+    function terminateSystemLogs() {
+        if (glitchInterval) {
+            clearInterval(glitchInterval);
+        }
+        
+        const bg = document.getElementById('glitchBackground');
+        bg.style.transition = "all 0.5s ease-out";
+        bg.style.transform = "scaleY(0)";
+        bg.style.opacity = "0";
+
+        const dictBox = document.getElementById('dictBox');
+        dictBox.style.transition = "all 0.3s ease";
+        dictBox.style.opacity = "0";
+
+        setTimeout(() => {
+            location.reload();
+        }, 500);
+    }
+</script>
+</body>
+</html>
